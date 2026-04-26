@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RECLAIM — Protocol Access</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black:#000000; 
+      --white:#F5F5F5; 
+      --grey:#6B7280;
+      --grey-dim:#374151;
+      --bg-grey:#1A1A1A;
+      --divider:#222222;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--black);
+      color:var(--white);
+      font-family:'Inter',sans-serif;
+      font-size:16px;
+      line-height:1.7;
+      -webkit-font-smoothing:antialiased;
+      padding:48px 20px;
+    }
+    .wrap{max-width:680px;margin:0 auto}
+    .gate{max-width:680px;margin:20% auto;text-align:center}
+    .page{display:none}
+    .page.active{display:block}
+    
+    h1{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(80px,15vw,160px);
+      color:var(--white);
+      letter-spacing:-0.03em;
+      line-height:0.85;
+      font-weight:400;
+      margin-bottom:12px;
+    }
+    .subtitle{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:0.2em;
+      color:var(--grey);
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    .tagline{
+      font-size:14px;
+      color:#999;
+      margin-bottom:48px;
+      text-transform:uppercase;
+      letter-spacing:0.1em;
+    }
+    
+    .section{
+      border-top:1px solid var(--divider);
+      padding:48px 0;
+      margin:48px 0;
+    }
+    .section:first-of-type{border-top:none;padding-top:0;margin-top:0}
+    
+    h2{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(48px,8vw,80px);
+      color:var(--white);
+      letter-spacing:-0.01em;
+      line-height:0.9;
+      font-weight:400;
+      margin:0 0 24px 0;
+    }
+    h3{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:0.2em;
+      color:var(--grey);
+      font-weight:700;
+      margin:48px 0 16px 0;
+    }
+    h4{
+      font-family:'Inter',sans-serif;
+      font-size:18px;
+      color:var(--white);
+      font-weight:700;
+      margin:32px 0 16px 0;
+    }
+    
+    p{color:#CCC;font-size:16px;margin-bottom:16px;max-width:580px}
+    ul{padding-left:0;margin-bottom:24px;list-style:none}
+    li{
+      color:#CCC;
+      font-size:16px;
+      margin-bottom:12px;
+      padding-left:20px;
+      position:relative;
+    }
+    li:before{
+      content:'—';
+      position:absolute;
+      left:0;
+      color:var(--grey);
+    }
+    strong{font-weight:700;color:var(--white)}
+    
+    .signal{
+      border:1px solid var(--grey);
+      padding:32px;
+      margin:48px 0;
+    }
+    .signal p:last-child{margin-bottom:0}
+    
+    .divider{
+      height:1px;
+      background:var(--divider);
+      margin:64px 0;
+    }
+    
+    label{
+      display:block;
+      margin:32px 0 12px 0;
+      font-size:11px;
+      color:var(--white);
+      text-transform:uppercase;
+      letter-spacing:0.15em;
+      font-weight:700;
+    }
+    input[type=text],input[type=email],input[type=number],textarea,select{
+      background:transparent;
+      border:none;
+      border-bottom:1px solid var(--divider);
+      color:var(--white);
+      width:100%;
+      padding:16px 0;
+      font-family:'Inter',sans-serif;
+      font-size:16px;
+      border-radius:0;
+      transition:border 0.2s;
+    }
+    input:focus,textarea:focus,select:focus{
+      outline:none;
+      border-bottom:1px solid var(--grey);
+    }
+    textarea{min-height:80px;resize:vertical;line-height:1.6}
+    select{cursor:pointer}
+    input[type=checkbox]{
+      margin-right:12px;
+      transform:scale(1.2);
+      cursor:pointer;
+      accent-color:var(--grey);
+    }
+    
+    .btn{
+      background:var(--white);
+      color:var(--black);
+      border:none;
+      padding:24px 48px;
+      font-family:'Inter',sans-serif;
+      font-size:13px;
+      cursor:pointer;
+      width:100%;
+      margin-top:64px;
+      text-transform:uppercase;
+      letter-spacing:0.2em;
+      font-weight:700;
+      transition:none;
+      border-radius:0;
+    }
+    .btn:hover{background:#D1D5DB}
+    .btn:disabled{background:var(--bg-grey);color:#666;cursor:not-allowed}
+    
+    .small{
+      font-size:12px;
+      color:#666;
+      margin-top:16px;
+      line-height:1.6;
+      text-transform:uppercase;
+      letter-spacing:0.1em;
+    }
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+    .checkbox-group label{
+      display:flex;
+      align-items:flex-start;
+      margin:16px 0;
+      font-size:16px;
+      color:#CCC;
+      text-transform:none;
+      letter-spacing:0;
+      font-weight:400;
+    }
+    .checkbox-group input{margin-top:5px;flex-shrink:0}
+    
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin:24px 0;
+      font-size:14px;
+    }
+    th,td{
+      border:1px solid var(--divider);
+      padding:12px;
+      text-align:left;
+    }
+    th{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:0.1em;
+      color:var(--grey);
+      font-weight:700;
+    }
+    
+    @media(max-width:640px){
+      body{padding:32px 16px}
+      .section{padding:40px 0}
+      .grid{grid-template-columns:1fr}
+      table{font-size:12px}
+      th,td{padding:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="gate" id="gate">
+    <h1>VERIFYING<br>ACCESS</h1>
+    <p class="small">PAYMENT REQUIRED</p>
+  </div>
+
+  <div class="wrap" id="app">
+    <!-- PAGE 1: WELCOME -->
+    <div class="page active" id="page-intro">
+      <h1>RECLAIM</h1>
+      <div class="subtitle">A SYSTEM INSTRUMENT FOR REGAINING CONTROL</div>
+      <p class="tagline">State: “I’ve lost control”<br>Function: Reset system → restore baseline → rebuild movement<br>Outcome: Clear recovery path + stable re-entry into action</p>
+
+      <div class="section">
+        <h3>SECTION 0 · ENTRY CONDITION</h3>
+        <p>Use this when:</p>
+        <ul>
+          <li>Everything feels off, scattered, or slipping</li>
+          <li>You’ve stopped following through</li>
+          <li>You feel behind or mentally noisy</li>
+          <li>Your routines have broken down</li>
+          <li>You don’t trust your current state to act correctly</li>
+        </ul>
+        
+        <div class="signal">
+          <h3>CORE TRUTH</h3>
+          <p><strong>You are not failing.<br>Your system is out of alignment.</strong></p>
+          <p style="margin-top:24px;"><strong>You do not need to fix everything.<br>You need to restore control in the right order.</strong></p>
+        </div>
+
+        <h4>STATE SHIFT</h4>
+        <p>Right now you are not trying to:</p>
+        <ul>
+          <li>catch up</li>
+          <li>fix everything</li>
+          <li>perform at your best</li>
+        </ul>
+        <p><strong>You are doing one thing:<br>Return to a stable version of yourself that can act again</strong></p>
+      </div>
+
+      <button class="btn" onclick="startProtocol()">RUN LIVE RECLAIM</button>
+      <p class="small">NO TIMER. NO PREP. COMPLETE WHEN READY.</p>
+    </div>
+
+    <!-- PAGE 2: LIVE PROTOCOL -->
+    <div class="page" id="page-protocol">
+      <h2>RECLAIM<br>PROTOCOL</h2>
+      <p class="small">LIVE EXECUTION</p>
+
+      <form action="https://formspree.io/f/YOUR_RECLAIM_FORM" method="POST" id="reclaimForm">
+        <input type="hidden" name="_subject" value="RECLAIM — Live Completion">
+        <input type="hidden" name="product" value="RECLAIM_LIVE">
+        <input type="hidden" name="stripe_session" id="sessionId">
+
+        <div class="section">
+          <h3>SECTION 1 · COLLAPSE PATTERN</h3>
+          <p class="small">THIS PREVENTS REPEAT FAILURE</p>
+          
+          <h4>WHAT CAUSED THIS?*</h4>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="collapse_cause[]" value="Gradual overload"> Gradual overload</label>
+            <label><input type="checkbox" name="collapse_cause[]" value="Broken routine"> Broken routine</label>
+            <label><input type="checkbox" name="collapse_cause[]" value="Avoided decision"> Avoided decision</label>
+            <label><input type="checkbox" name="collapse_cause[]" value="Burnout"> Burnout</label>
+            <label><input type="checkbox" name="collapse_cause[]" value="External disruption"> External disruption</label>
+            <label><input type="checkbox" name="collapse_cause[]" value="Loss of direction"> Loss of direction</label>
+          </div>
+
+          <label>This started when:*</label>
+          <input type="text" name="collapse_started" required>
+          <label>The earliest sign I ignored was:*</label>
+          <input type="text" name="earliest_sign" required>
+          
+          <div class="signal">
+            <p><strong>System failure is rarely sudden.<br>It builds quietly, then becomes visible.</strong></p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>SECTION 2 · SYSTEM SNAPSHOT</h3>
+          <p class="small">YOU CANNOT STABILISE WHAT YOU CANNOT SEE</p>
+          
+          <h4>RATE (0–10)</h4>
+          <div class="grid">
+            <div>
+              <label>Energy (capacity)*</label>
+              <input type="number" name="energy_rating" min="0" max="10" required>
+            </div>
+            <div>
+              <label>Structure (consistency)*</label>
+              <input type="number" name="structure_rating" min="0" max="10" required>
+            </div>
+            <div>
+              <label>Direction (clarity)*</label>
+              <input type="number" name="direction_rating" min="0" max="10" required>
+            </div>
+          </div>
+
+          <h4>BODY CHECK</h4>
+          <label>My body feels:*</label>
+          <input type="text" name="body_feels" required>
+          <label>My thinking feels:*</label>
+          <input type="text" name="thinking_feels" required>
+          <label>My behaviour pattern is:*</label>
+          <input type="text" name="behaviour_pattern" required>
+
+          <h4>INTERPRETATION</h4>
+          <ul>
+            <li>Low Energy → cannot push</li>
+            <li>Low Structure → cannot sustain</li>
+            <li>Low Direction → cannot decide</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h3>SECTION 3 · INSTRUMENT 1 — SYSTEM RESET</h3>
+          <p class="small">THIS IS A LOAD + ACCURACY RESET</p>
+          
+          <h4>ENERGY</h4>
+          <label>What is draining me:*</label>
+          <input type="text" name="draining" required>
+          <label>What is not restoring me:*</label>
+          <input type="text" name="not_restoring" required>
+          <label>What I am pushing through instead of stabilising:*</label>
+          <input type="text" name="pushing_through" required>
+
+          <h4>STRUCTURE</h4>
+          <label>What has broken:*</label>
+          <input type="text" name="broken" required>
+          <label>What I stopped doing:*</label>
+          <input type="text" name="stopped_doing" required>
+          <label>Where inconsistency replaced stability:*</label>
+          <input type="text" name="inconsistency" required>
+
+          <h4>DIRECTION</h4>
+          <label>What feels unclear:*</label>
+          <input type="text" name="unclear" required>
+          <label>What I am avoiding:*</label>
+          <input type="text" name="avoiding" required>
+          <label>What I keep postponing:*</label>
+          <input type="text" name="postponing" required>
+
+          <h4>SECOND LAYER</h4>
+          <label>If nothing changes for 7 days, what gets worse:*</label>
+          <textarea name="seven_day_cost" required></textarea>
+        </div>
+
+        <div class="section">
+          <h3>SECTION 4 · PRIORITY CORRECTION</h3>
+          <p class="small">YOU STABILISE ONE SYSTEM AT A TIME</p>
+          
+          <h4>RULE</h4>
+          <label>Choose ONE:*</label>
+          <select name="priority_system" required>
+            <option value="">SELECT</option>
+            <option value="Energy">Energy</option>
+            <option value="Structure">Structure</option>
+            <option value="Direction">Direction</option>
+          </select>
+
+          <label>If I stabilise this, what improves automatically:*</label>
+          <input type="text" name="priority_improves" required>
+
+          <div class="signal">
+            <label>My recovery starts with:*</label>
+            <input type="text" name="recovery_starts" required>
+            <p class="small">Trying to fix everything is what caused the breakdown.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>SECTION 5 · BASELINE RESET</h3>
+          <p class="small">YOU ARE RESTORING CONSISTENCY, NOT PERFORMANCE</p>
+          
+          <label>A stable version of this looks like:*</label>
+          <input type="text" name="baseline_looks" required>
+          <label>I will do this daily:*</label>
+          <input type="text" name="baseline_daily" required>
+
+          <div class="signal">
+            <label>FLOOR RULE — Even on my worst day, I will still:*</label>
+            <input type="text" name="floor_rule" required>
+          </div>
+
+          <label>CEILING RULE — I will NOT exceed:*</label>
+          <input type="text" name="ceiling_rule" required>
+        </div>
+
+        <div class="section">
+          <h3>SECTION 6 · INSTRUMENT 2 — REBUILD SEQUENCE</h3>
+          <p class="small">THIS IS THE RECOVERY ENGINE</p>
+          
+          <div class="signal">
+            <h3>⚠️ REBUILD COMMAND</h3>
+            <p><strong>Say out loud:<br>“RESET. START AGAIN.”<br>Pause for 3 seconds.</strong></p>
+          </div>
+
+          <h4>STEP 1 — STABILISE</h4>
+          <label>My stabilising action is:*</label>
+          <input type="text" name="stabilising_action" required>
+          <label>I will remove:*</label>
+          <input type="text" name="env_remove" required>
+          <label>I will add:*</label>
+          <input type="text" name="env_add" required>
+          <label>I will do this at:*</label>
+          <input type="text" name="time_anchor" required placeholder="6:30am">
+
+          <h4>STEP 2 — DECIDE</h4>
+          <label>The one decision I will make is:*</label>
+          <input type="text" name="one_decision" required>
+          <label>Implementation Intention*</label>
+          <input type="text" name="implementation" required placeholder="When ___ happens, I will decide ___">
+
+          <h4>STEP 3 — ACT</h4>
+          <label>The first action I will take is:*</label>
+          <input type="text" name="first_action" required>
+          
+          <div class="signal">
+            <strong>Start within 3 seconds.<br>From this point, waiting is drift.<br>Movement is control.</strong>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>SECTION 7 · RESISTANCE MANAGEMENT</h3>
+          <p class="small">YOU WILL FEEL RESISTANCE. THAT IS PART OF RECOVERY.</p>
+          
+          <label>The resistance I expect is:*</label>
+          <input type="text" name="resistance_expect" required>
+          <label>When it shows up, I will:*</label>
+          <input type="text" name="resistance_response" required>
+
+          <div class="signal">
+            <label>I am willing to feel ___ while still acting*</label>
+            <input type="text" name="acceptance" required>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>SECTION 8 · RECOVERY CONTAINMENT</h3>
+          <p class="small">THIS PREVENTS RELAPSE</p>
+          
+          <div class="signal">
+            <h3>RULE — NON-NEGOTIABLE</h3>
+            <p>For 48–72 hours:</p>
+            <ul>
+              <li>No new tasks</li>
+              <li>No expansion</li>
+              <li>No optimisation</li>
+              <li>No “catching up”</li>
+            </ul>
+          </div>
+
+          <label>I will only do:*</label>
+          <input type="text" name="containment_focus" required>
+          <label>If I break this, I return to:*</label>
+          <input type="text" name="failure_trigger" required>
+        </div>
+
+        <div class="section">
+          <h3>SECTION 9 · FALSE RECOVERY CHECK</h3>
+          <p class="small">MOST PEOPLE FAIL HERE</p>
+          
+          <h4>YOU ARE NOT RECOVERED IF:</h4>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="false_recovery[]" value="Feel better but haven't acted"> You feel better but haven't acted</label>
+            <label><input type="checkbox" name="false_recovery[]" value="Planned but not executed"> You've planned but not executed</label>
+            <label><input type="checkbox" name="false_recovery[]" value="Increased effort but not consistency"> You increased effort but not consistency</label>
+          </div>
+
+          <label>Real recovery means:*</label>
+          <input type="text" name="real_recovery" required>
+        </div>
+
+        <div class="section">
+          <h3>SECTION 10 · 72-HOUR STABILISATION TRACK</h3>
+          
+          <table>
+            <thead>
+              <tr>
+                <th>DAY</th>
+                <th>BASELINE DONE</th>
+                <th>DECISION HELD</th>
+                <th>ACTION TAKEN</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><input type="checkbox" name="day1_baseline" value="Yes"></td>
+                <td><input type="checkbox" name="day1_decision" value="Yes"></td>
+                <td><input type="checkbox" name="day1_action" value="Yes"></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><input type="checkbox" name="day2_baseline" value="Yes"></td>
+                <td><input type="checkbox" name="day2_decision" value="Yes"></td>
+                <td><input type="checkbox" name="day2_action" value="Yes"></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><input type="checkbox" name="day3_baseline" value="Yes"></td>
+                <td><input type="checkbox" name="day3_decision" value="Yes"></td>
+                <td><input type="checkbox" name="day3_action" value="Yes"></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <label>Stability Score: ___ / 9*</label>
+          <input type="number" name="stability_score" min="0" max="9" required>
+        </div>
+
+        <div class="section">
+          <h3>SECTION 11 · RE-ENTRY CONDITION</h3>
+          <p class="small">YOU RETURN BASED ON EVIDENCE</p>
+          
+          <label>I am stable again when:*</label>
+          <input type="text" name="stable_when" required>
+          <label>I will know because:*</label>
+          <input type="text" name="stable_proof" required>
+        </div>
+
+        <div class="section">
+          <h3>SECTION 12 · FINAL OUTPUT — RECLAIM RECORD</h3>
+          
+          <div class="grid">
+            <div>
+              <label>Collapse Pattern*</label>
+              <input type="text" name="final_collapse" required>
+            </div>
+            <div>
+              <label>Broken Area*</label>
+              <input type="text" name="final_broken" required>
+            </div>
+            <div>
+              <label>Baseline Installed*</label>
+              <input type="text" name="final_baseline" required>
+            </div>
+            <div>
+              <label>Stabilisation Action*</label>
+              <input type="text" name="final_stabilise" required>
+            </div>
+            <div>
+              <label>Decision Made*</label>
+              <input type="text" name="final_decision" required>
+            </div>
+            <div>
+              <label>First Action Taken*</label>
+              <input type="text" name="final_action" required>
+            </div>
+            <div>
+              <label>Resistance Plan*</label>
+              <input type="text" name="final_resistance" required>
+            </div>
+            <div>
+              <label>Containment Window*</label>
+              <input type="text" name="final_containment" required>
+            </div>
+          </div>
+          <label>Re-entry Condition*</label>
+          <input type="text" name="final_reentry" required>
+
+          <div class="signal">
+            <strong>This system is now stabilised.</strong>
+          </div>
+
+          <h3>CONTROL CONFIRMATION</h3>
+          <p><strong>I am not behind.<br>I am rebuilding correctly.<br>I do not need speed.<br>I need stability.<br>I am back in control of the system.</strong></p>
+
+          <label>Email for your Reclaim Protocol*</label>
+          <input type="email" name="email" required placeholder="you@domain.com">
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">LOCK RECLAIM PROTOCOL</button>
+        <p class="small">YOU DID NOT FIX EVERYTHING.<br>YOU RESTORED ENOUGH CONTROL TO MOVE AGAIN.</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const sessionId = urlParams.get('session_id') || urlParams.get('client_reference_id') || 'direct';
+
+    if (sessionId) {
+      document.getElementById('gate').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      document.getElementById('sessionId').value = sessionId;
+    } else {
+      document.getElementById('gate').innerHTML = `
+        <h1 style="color:var(--grey)">PAYMENT<br>REQUIRED</h1>
+        <p class="small">RECLAIM IS A PAID PROTOCOL</p>
+      `;
+    }
+
+    function startProtocol() {
+      document.getElementById('page-intro').classList.remove('active');
+      document.getElementById('page-protocol').classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    document.getElementById('reclaimForm').addEventListener('submit', function(e) {
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = "LOCKING PROTOCOL...";
+      btn.disabled = true;
+      setTimeout(() => {
+        document.getElementById('app').innerHTML = `
+          <h1 style="color:var(--grey)">RECLAIM<br>COMPLETE</h1>
+          <p style="font-size:18px;margin-bottom:32px;">Protocol locked. Check your email in 12hrs.</p>
+          <div class="signal">
+            <strong>THIS SYSTEM IS NOW STABILISED.</strong>
+          </div>
+          <p class="small">YOU DID NOT FIX EVERYTHING.<br>YOU RESTORED ENOUGH CONTROL TO MOVE AGAIN.<br><br>IDENTITY LOCK: THIS IS WHAT RECOVERY LOOKS LIKE.<br>NOT INTENSITY. NOT PERFECTION.<br>CONSISTENCY UNDER REDUCED CONDITIONS.</p>
+        `;
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
